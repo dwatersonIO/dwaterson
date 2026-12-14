@@ -1,4 +1,5 @@
 ---
+import Brand from "@dw/shared/Brand.astro";
 import ThemeToggle from "@dw/shared/ThemeToggle.astro";
 import ThemeHead from "@dw/shared/ThemeHead.astro";
 import "@dw/shared/palette.css";
@@ -15,15 +16,17 @@ const phone = "+39 351 926 3758";
     <title>Contact · David Waterson</title>
     <meta
       name="description"
-      content="Contact David Waterson by WhatsApp or email about English or technology."
+      content="Contact David Waterson by WhatsApp or email for help with English."
     />
     <ThemeHead />
   </head>
   <body>
     <header>
-      <strong>David Waterson</strong>
+      <Brand />
       <div>
-        <a href="/">← Home</a>
+        <a href="/contact/" aria-current="page">
+          Contact
+        </a>
         <ThemeToggle />
       </div>
     </header>
@@ -31,7 +34,7 @@ const phone = "+39 351 926 3758";
       <h1>
         Get in <em>touch.</em>
       </h1>
-      <p>Questions about English or technology? Send me a message.</p>
+      <p>Need help with your English? Send me a message.</p>
       <address>
         <a class="chat" href={"https://wa.me/" + phone.replace(/\D/g, "")}>
           <!-- WhatsApp mark from Simple Icons v13.21.0 -->
@@ -81,6 +84,7 @@ const phone = "+39 351 926 3758";
     line-height: 1.5;
   }
   header {
+    text-transform: lowercase;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -119,6 +123,10 @@ const phone = "+39 351 926 3758";
     color: var(--muted);
     margin: 1.5rem 0 2rem;
   }
+  [aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
   header div {
     display: flex;
     align-items: center;
@@ -131,6 +139,7 @@ const phone = "+39 351 926 3758";
     font-style: normal;
   }
   address a {
+    border-radius: var(--card-radius);
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
@@ -171,9 +180,6 @@ const phone = "+39 351 926 3758";
     outline-offset: 4px;
   }
   @media (max-width: 420px) {
-    header strong {
-      font-size: 1rem;
-    }
     header div {
       gap: 0.65rem;
     }
