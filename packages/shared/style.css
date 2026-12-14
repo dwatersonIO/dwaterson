@@ -1,0 +1,152 @@
+:root {
+  color-scheme: light;
+  --accent: light-dark(#08685d, #84e5cc);
+  --muted: light-dark(#596765, #b2bdbb);
+  --rule: light-dark(#ced6d3, #394a48);
+}
+:root.english {
+  --accent: light-dark(#994423, #ffa682);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+body {
+  background: light-dark(#fafaf7, #14211f);
+  color: light-dark(#162c29, #fafaf7);
+  max-width: 56rem;
+  margin: auto;
+  padding: 0 6vw 6rem;
+  font: 1.1rem/1.65 system-ui;
+  overflow-wrap: anywhere;
+}
+header,
+nav,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+header {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 4rem;
+  font-weight: 650;
+}
+header button {
+  margin-left: auto;
+  font-size: 1.3rem;
+}
+a,
+span {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+header a,
+.row {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+h1 {
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  margin: 0.55em 0;
+}
+input,
+button {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: 1px solid var(--rule);
+  border-radius: 0.6rem;
+  padding: 0.35rem 0.8rem;
+}
+input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  margin-top: 1rem;
+}
+nav {
+  flex-wrap: wrap;
+  margin: 1.2rem 0;
+}
+button,
+summary {
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+button:hover,
+[aria-pressed="true"] {
+  background: var(--accent);
+  color: light-dark(white, #14211f);
+}
+.row {
+  border-top: 1px solid var(--rule);
+  padding: 1.5rem 0;
+  justify-content: space-between;
+  font-size: 1rem;
+  color: var(--muted);
+}
+.row[hidden] {
+  display: none;
+}
+.row strong {
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+small {
+  color: var(--muted);
+  font: 0.85rem/1.6 monospace;
+}
+.row small {
+  text-align: right;
+  white-space: nowrap;
+}
+article {
+  max-width: 68ch;
+  margin: auto;
+}
+article h1 {
+  font-size: clamp(2rem, 5vw, 3.3rem);
+}
+article small,
+details {
+  display: block;
+  margin-bottom: 2rem;
+}
+article small a {
+  margin-left: 1rem;
+}
+pre {
+  overflow: auto;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  margin-top: 0.4rem;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+@media (max-width: 550px) {
+  .row {
+    align-items: start;
+    flex-direction: column;
+  }
+  .row small br {
+    display: none;
+  }
+  .row small {
+    word-spacing: 1em;
+  }
+  header {
+    margin-bottom: 2rem;
+  }
+}

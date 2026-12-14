@@ -1,0 +1,58 @@
+---
+import Layout from "@dw/shared/Layout.astro";
+---
+
+<Layout
+  english={false}
+  title="Projects"
+  description="Astro and Django example projects"
+>
+  <h1>Projects</h1>
+  <ul>
+    <li>
+      <h2>
+        <a href="https://github.com/dwatersonIO/astro-blog-glob">
+          Astro 2 Blog using the Glob API
+        </a>
+      </h2>
+      <p>
+        This is a fast Astro blog demo that loads markdown content through the
+        Glob API, making it simple to generate pages from files without a full
+        CMS.
+      </p>
+    </li>
+    <li>
+      <h2>
+        <a href="https://github.com/dwatersonIO/astro-blog-collections">
+          Astro 7 Blog using the Contents Collections API
+        </a>
+      </h2>
+      <p>
+        This project shows a modern Astro blog built with the newer Collections
+        API for structured content, tags, and filtered listing pages.
+      </p>
+    </li>
+    <li>
+      <h2>
+        <a href="https://github.com/dwatersonIO/django-crud-fbv">
+          Django Function-Based View Crud App With HTMX
+        </a>
+      </h2>
+      <p>
+        A Django web app that demonstrates create/read/update/delete operations
+        using function-based views and HTMX for dynamic form interactions.
+      </p>
+    </li>
+    <li>
+      <h2>
+        <a href="https://github.com/dwatersonIO/django-crud-cbv">
+          Django Class-Based Views Crud App
+        </a>
+      </h2>
+      <p>
+        This version of a Django CRUD application uses class-based views to
+        organize database operations and user workflows more cleanly.
+      </p>
+    </li>
+  </ul>
+</Layout>

@@ -1,0 +1,108 @@
+---
+import Layout from "./Layout.astro";
+import { getCollection } from "astro:content";
+const { english } = Astro.props;
+const posts = (await getCollection("articles")).sort(
+  (a, b) => +b.data.date - +a.data.date,
+);
+const entries = posts.map(({ id, data, body }) => ({
+  id,
+  data,
+  body,
+  tags: [
+    ...new Set(
+      [...data.tags, data.level, data.category]
+        .filter(Boolean)
+        .map((t) => t!.trim().toLowerCase()),
+    ),
+  ],
+}));
+const tags = [...new Set(entries.flatMap((p) => p.tags))].sort();
+const title = english ? "English lessons" : "Technical notes";
+const description = english
+  ? "Free lessons and practice for English learners."
+  : "Search programming notes, examples and tutorials.";
+---
+
+<Layout {title} {english} {description}>
+  <h1>
+    {title}
+    <span>.</span>
+  </h1>
+  {!english && <a href="/projects/">Projects ↗</a>}
+  {english && (
+    <p>
+      Learn English with a native speaker from London. Explore free lessons at
+      your own pace.
+    </p>
+  )}
+  <input
+    type="search"
+    aria-label="Search articles"
+    placeholder={english ? "Search lessons…" : "Search notes and code…"}
+  />
+  <nav aria-label="Filters">
+    <button data-filter="">All</button>
+    {tags.map((tag) => (
+      <button data-filter={tag}>{english ? tag.toUpperCase() : tag}</button>
+    ))}
+  </nav>
+  <small role="status"></small>
+  {entries.map(({ id, data, tags, body }) => (
+    <a
+      class="row"
+      href={"/" + id + "/"}
+      data-tags={JSON.stringify(tags)}
+      data-text={body?.toLowerCase()}
+    >
+      <div>
+        <strong>{data.title}</strong>
+        <div>{data.description}</div>
+      </div>
+      <small>
+        {data.tags.join(" · ")} <br />
+        {data.date.toISOString().slice(0, 10)}
+      </small>
+    </a>
+  ))}
+</Layout>
+<script>
+  const input = document.querySelector("input")!;
+  const filters = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const rows = document.querySelectorAll<HTMLElement>(".row");
+  function update() {
+    const tag =
+      new URLSearchParams(location.search).get("tag")?.toLowerCase() || "";
+    filters.forEach((b) =>
+      b.setAttribute("aria-pressed", String(tag === b.dataset.filter)),
+    );
+    const terms = input.value.toLowerCase().trim().split(/\s+/);
+    let count = 0;
+    rows.forEach((row) => {
+      const text = row.textContent!.toLowerCase() + " " + row.dataset.text;
+      row.hidden =
+        !!(tag && !JSON.parse(row.dataset.tags!).includes(tag)) ||
+        !terms.every((t) => text.includes(t));
+      if (!row.hidden) count++;
+    });
+    document.querySelector("[role=status]")!.textContent = count
+      ? count + " result" + (count === 1 ? "" : "s")
+      : "No matches. Try another topic or keyword.";
+  }
+  filters.forEach(
+    (b) =>
+      (b.onclick = () => {
+        history.pushState(
+          null,
+          "",
+          b.dataset.filter
+            ? "/?tag=" + encodeURIComponent(b.dataset.filter)
+            : "/",
+        );
+        update();
+      }),
+  );
+  input.oninput = update;
+  window.onpopstate = update;
+  update();
+</script>

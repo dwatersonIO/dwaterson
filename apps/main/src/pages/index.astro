@@ -1,0 +1,79 @@
+---
+import { english, tech } from "@dw/shared/urls";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>dwaterson · English & Tech</title>
+    <meta
+      name="description"
+      content="Free English lessons and technical notes."
+    />
+  </head>
+  <body>
+    <main>
+      <h1>
+        dwaterson<span>.</span>
+      </h1>
+      <nav>
+        <a href={english}>
+          English <span>↗</span>
+        </a>
+        <a href={tech}>
+          Tech <span>↗</span>
+        </a>
+      </nav>
+    </main>
+  </body>
+</html>
+<style>
+  body {
+    margin: 0;
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    background: #faf9f5;
+    color: #182f2c;
+    font-family: system-ui;
+  }
+  h1 {
+    font-size: clamp(3rem, 13vw, 7.5rem);
+    letter-spacing: -0.085em;
+    line-height: 1;
+    margin: 0 0 0.4em;
+    font-weight: 650;
+  }
+  span {
+    color: #087565;
+  }
+  nav {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #879990;
+    padding-top: 1rem;
+  }
+  a {
+    font-size: clamp(1.25rem, 4vw, 1.65rem);
+    text-decoration: none;
+    color: inherit;
+    padding: 0.45rem 0;
+  }
+  a span {
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+  a:hover span {
+    transform: translate(3px, -3px);
+  }
+  @media (prefers-color-scheme: dark) {
+    body {
+      background: #152321;
+      color: #f8f6ef;
+    }
+    span {
+      color: #74dac4;
+    }
+  }
+</style>

@@ -1,0 +1,15 @@
+{
+  "name": "tech",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4323",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.5.1",
+    "@astrojs/mdx": "8.2.0",
+    "@dw/shared": "*"
+  }
+}

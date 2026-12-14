@@ -1,0 +1,21 @@
+{
+  "name": "dwaterson",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail \"npm run dev:main\" \"npm run dev:english\" \"npm run dev:tech\"",
+    "build": "npm run build --workspaces --if-present",
+    "test": "node scripts/check.mjs",
+    "dev:main": "npm run dev -w main",
+    "dev:english": "npm run dev -w english",
+    "dev:tech": "npm run dev -w tech"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "prettier": "latest",
+    "prettier-plugin-astro": "latest"
+  }
+}

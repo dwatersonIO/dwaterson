@@ -1,0 +1,49 @@
+---
+import { home } from "./urls";
+import "./style.css";
+interface Props {
+  title: string;
+  description: string;
+  english: boolean;
+}
+const { title, description, english } = Astro.props;
+---
+
+<html lang="en" class:list={{ english }}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · dwaterson</title>
+    <meta name="description" content={description} />
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("astro.theme") || "";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header>
+      <a href={home}>dwaterson</a>
+      <span>/</span>
+      <a href="/">{english ? "English" : "Tech"}</a>
+      <button id="theme" aria-label="Toggle light and dark mode">
+        ◐
+      </button>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <script>
+      document.querySelector("#theme")?.addEventListener("click", () => {
+        const root = document.documentElement;
+        const mode =
+          getComputedStyle(root).colorScheme === "dark" ? "light" : "dark";
+        root.dataset.theme = mode;
+        try {
+          localStorage.setItem("astro.theme", mode);
+        } catch {}
+      });
+    </script>
+  </body>
+</html>
