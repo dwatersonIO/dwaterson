@@ -1,0 +1,25 @@
+---
+title: "Open a popover without JavaScript"
+description: "Connect a button to an HTML popover and try it with a keyboard."
+date: "2024-08-31"
+author: "David Waterson"
+kind: "Snippet"
+tags: ["html"]
+---
+
+The button’s `popovertarget` must match the target element’s `id`. Press Escape to close the popover.
+
+```html
+<button popovertarget="msg">Show hint</button>
+<div popover id="msg">Excellent, isn’t it?</div>
+```
+
+For a required text field, put the pattern on the input that receives the value.
+
+```html
+<form>
+  <label for="cms">Your CMS choice</label>
+  <input id="cms" autocomplete="off" required pattern="\w+\d">
+  <button type="submit">Check</button>
+</form>
+```

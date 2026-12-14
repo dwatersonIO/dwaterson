@@ -1,0 +1,195 @@
+---
+import ThemeToggle from "@dw/shared/ThemeToggle.astro";
+import ThemeHead from "@dw/shared/ThemeHead.astro";
+import "@dw/shared/palette.css";
+import "@dw/shared/typography.css";
+const email = "dwaterson68@gmail.com";
+const phone = "+39 351 926 3758";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact · David Waterson</title>
+    <meta
+      name="description"
+      content="Contact David Waterson by WhatsApp or email about English or technology."
+    />
+    <ThemeHead />
+  </head>
+  <body>
+    <header>
+      <strong>David Waterson</strong>
+      <div>
+        <a href="/">← Home</a>
+        <ThemeToggle />
+      </div>
+    </header>
+    <main>
+      <h1>
+        Get in <em>touch.</em>
+      </h1>
+      <p>Questions about English or technology? Send me a message.</p>
+      <address>
+        <a class="chat" href={"https://wa.me/" + phone.replace(/\D/g, "")}>
+          <!-- WhatsApp mark from Simple Icons v13.21.0 -->
+          <img src="/whatsapp.svg" width="44" height="44" alt="" />
+          <span aria-hidden="true">↗</span>
+          <strong>WhatsApp</strong>
+          <span>{phone}</span>
+        </a>
+        <a class="email" href={"mailto:" + email}>
+          <svg
+            width="44"
+            height="44"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="1.5" y="4" width="21" height="16" rx="2.5" />
+            <path d="m2 6 10 7 10-7" />
+          </svg>
+          <span aria-hidden="true">↗</span>
+          <strong>Email</strong>
+          <span>{email}</span>
+        </a>
+      </address>
+    </main>
+    <footer>
+      © {new Date().getFullYear()} David Waterson · All rights reserved
+    </footer>
+  </body>
+</html>
+<style>
+  :root {
+    --rule: light-dark(var(--line-light), var(--line-dark));
+    --muted: light-dark(var(--secondary), var(--secondary-dark));
+  }
+  body {
+    width: min(88%, 1120px);
+    margin: auto;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background: light-dark(var(--paper), var(--night));
+    color: light-dark(var(--ink), var(--paper));
+    line-height: 1.5;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  strong {
+    font-size: 1.2rem;
+    letter-spacing: -0.03em;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+    padding: 0.6rem 0;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  main {
+    margin: auto 0;
+    padding: clamp(2.5rem, 7vh, 5rem) 0;
+  }
+  h1 {
+    font: normal clamp(3rem, 8vw, 6rem)/1 var(--serif);
+    letter-spacing: -0.035em;
+    margin: 0;
+  }
+  em {
+    color: light-dark(#384c99, var(--tech-bright));
+  }
+  p {
+    font-size: 1.15rem;
+    text-wrap: balance;
+    line-height: 1.55;
+    color: var(--muted);
+    margin: 1.5rem 0 2rem;
+  }
+  header div {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  address {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: clamp(1rem, 3vw, 2rem);
+    font-style: normal;
+  }
+  address a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: clamp(1.35rem, 3vw, 2.4rem);
+    font-size: clamp(1rem, 1.65vw, 1.2rem);
+  }
+  .chat {
+    color: #066044;
+    background: #daf2e6;
+  }
+  .email {
+    color: var(--tech-ink);
+    background: var(--tech-paper);
+  }
+  address strong,
+  address span:last-child {
+    grid-column: 1/-1;
+  }
+  address strong {
+    font: 500 clamp(2rem, 4vw, 2.7rem)/1.1 var(--serif);
+    margin: clamp(1.6rem, 4vw, 3rem) 0 0.4rem;
+  }
+  address span:last-child {
+    overflow-wrap: anywhere;
+  }
+  address span[aria-hidden] {
+    font-size: 1.75rem;
+  }
+  address a:hover {
+    text-decoration: none;
+  }
+  address a:is(:hover, :focus-visible) span:last-child {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  @media (max-width: 420px) {
+    header strong {
+      font-size: 1rem;
+    }
+    header div {
+      gap: 0.65rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    address span[aria-hidden] {
+      transition: transform 0.2s;
+    }
+    address a:hover span[aria-hidden] {
+      transform: translate(4px, -4px);
+    }
+  }
+  footer {
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+</style>

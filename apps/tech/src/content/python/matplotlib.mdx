@@ -1,0 +1,56 @@
+---
+title: "Plotting data with Matplotlib"
+description: "Build a line chart from lists and experiment with plot styles."
+date: "2023-01-28"
+author: "David Waterson"
+kind: "Guide"
+tags: []
+---
+
+## Choose a plot style
+
+
+```python
+from matplotlib import pyplot as plt
+print(plt.style.available)
+plt.style.use('fivethirtyeight')
+```
+Available styles depend on your Matplotlib version.
+
+
+## Prepare the data
+
+```python
+ages_x = [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+py_dev_y = [45372, 48876, 53850, 57287, 63016,
+            65998, 70003, 70000, 71496, 75370, 83640]
+js_dev_y = [37810, 43515, 46823, 49293, 53437,
+            56373, 62375, 66674, 68745, 68746, 74583]
+dev_y = [38496, 42000, 46752, 49320, 53200,
+         56000, 62316, 64928, 67317, 68748, 73752]
+```
+
+## Plot the three series
+
+Use `color`, `linewidth` and `linestyle` to distinguish the lines. Omit those arguments to use the theme defaults.
+
+```python
+plt.plot(ages_x, py_dev_y, color='#5a7d9a', linewidth="3", label='Python devs')
+plt.plot(ages_x, js_dev_y, color='#adad3b', linewidth="3", label='JavaScript')
+plt.plot(ages_x, dev_y, color='b', linestyle='--',label='All devs')
+
+plt.title('David test plot')
+
+plt.legend()
+
+plt.xlabel('ages')
+plt.ylabel('salary')
+
+plt.grid(True)
+
+plt.tight_layout() # adjusts the padding for smaller displays
+
+plt.show()
+```
+## Result    
+![Line chart plotted with Matplotlib](/assets/py_matplotlib01.png)

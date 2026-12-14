@@ -15,8 +15,26 @@ copy buttons, themes and mobile layouts in a browser too.
 
 ## Publishing notes
 
-Add a lowercase, hyphenated .mdx file under apps/english/src/content or
-apps/tech/src/content. Use a unique filename and keep published slugs stable.
+For Tech, add a lowercase, hyphenated MDX file to an existing topic folder under
+`apps/tech/src/content/`. The folder and filename form the article URL. New
+topics also need a label and description in `apps/tech/src/notebook.ts`.
+Use `##` headings for the contents list. A snippet also appears on `/snippets/`.
+
+```yaml
+---
+title: Reading CSV files
+date: 2026-12-14
+kind: Reference
+description: Read a CSV file into a pandas DataFrame.
+tags: [pandas]
+---
+```
+
+Choose `Guide`, `Reference` or `Snippet`. Keep existing URLs stable. The original
+36 routes are mapped in `apps/tech/src/legacy.json` and `apps/tech/public/_redirects`.
+Run the build and tests after changing a heading targeted by a redirect.
+
+For English, put the file in `apps/english/src/content/` and use this format.
 
 ```yaml
 ---

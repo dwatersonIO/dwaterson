@@ -18,9 +18,9 @@ const entries = posts.map(({ id, data, body }) => ({
   ],
 }));
 const tags = [...new Set(entries.flatMap((p) => p.tags))].sort();
-const title = english ? "English lessons" : "Technical notes";
+const title = english ? "Understand. Remember. Speak" : "Technical notes";
 const description = english
-  ? "Free lessons and practice for English learners."
+  ? "Practical advice for non-native speakers learning English, from a native English speaker from London."
   : "Search programming notes, examples and tutorials.";
 ---
 
@@ -32,8 +32,8 @@ const description = english
   {!english && <a href="/projects/">Projects ↗</a>}
   {english && (
     <p>
-      Learn English with a native speaker from London. Explore free lessons at
-      your own pace.
+      I’m a native English speaker from London. I share practical tips to help
+      non-native speakers learn English and use it in everyday life.
     </p>
   )}
   <input

@@ -1,0 +1,16 @@
+---
+title: "Check for a blank string"
+description: "Treat empty input and whitespace as blank when validating a form."
+date: "2024-04-17"
+author: "David Waterson"
+kind: "Snippet"
+tags: []
+---
+
+```python
+text = "   "
+is_not_blank = bool(text.strip())
+print(is_not_blank)  # False
+```
+
+For a string, `bool(text) and not text.isspace()` gives the same result.

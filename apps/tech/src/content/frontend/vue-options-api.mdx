@@ -1,0 +1,75 @@
+---
+title: "Vue.js Options API"
+description: "Bind attributes, handle form input and derive values from reactive data."
+date: "2024-08-11"
+author: "David Waterson"
+kind: "Reference"
+tags: ["vue", "javascript", "typescript"]
+---
+
+## Project setup
+
+In a TypeScript project, add `"allowJs": true` to the active `compilerOptions` if you want to include JavaScript files. The examples below use Vue 3 directly in a browser.
+
+## Reactive data
+
+Start with a counter. Put the markup before the scripts so Vue can find the element when it mounts.
+
+```html
+<div id="app">
+  <p :class="tone">{{ count }}</p>
+  <label>Step <input type="number" v-model.number="step"></label>
+  <button @click="increase(step, $event)">Add</button>
+  <p v-if="count === 0">Start here</p>
+  <p v-else-if="count % 2 === 0">Even</p>
+  <p v-else>Odd</p>
+  <p>Double: {{ doubled }}</p>
+</div>
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script>
+Vue.createApp({
+  data() {
+    return { count: 0, step: 2, tone: "highlight" }
+  },
+  methods: {
+    increase(amount, event) {
+      if (Number.isFinite(amount)) this.count += amount
+      console.log(event.type)
+    }
+  },
+  computed: {
+    doubled() { return this.count * 2 }
+  }
+}).mount("#app")
+</script>
+```
+
+## Attribute binding
+
+`v-bind:class="tone"` and `:class="tone"` both read the class name from `data()`. A plain `class="tone"` applies the literal class `tone`.
+
+## Conditional rendering
+
+Use adjacent `v-if`, `v-else-if` and `v-else` branches. Test zero first because zero is also even. For lists, check `items.length` before rendering each item with `v-for` and a stable `:key`.
+
+## Two-way binding
+
+`v-model` synchronises the input with `step`. Clear the field and the value becomes an empty string. The guard in `increase` prevents a blank field from turning the count into text.
+
+## Event handling
+
+`@click` is shorthand for `v-on:click`. A bare handler receives the event automatically. When passing an amount as well, include `$event` explicitly.
+
+## Computed properties
+
+`doubled` depends on `count`. Changing the step alone leaves the result unchanged. You can also derive a filtered list from an array in `data()`:
+
+```js
+computed: {
+  apostleList() {
+    return this.characterList.filter(person => person.details.includes("apostle"))
+  }
+}
+```
+
+Use `apostleList.length` for the total. See [Vue’s computed properties guide](https://vuejs.org/guide/essentials/computed.html).

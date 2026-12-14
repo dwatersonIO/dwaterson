@@ -1,0 +1,49 @@
+---
+title: "Starting a React project with Vite"
+description: "Create the project and simplify the starter files."
+date: "2024-03-04"
+author: "David Waterson"
+kind: "Guide"
+tags: ["react", "javascript"]
+---
+
+## Use Vite
+
+
+```bash
+npm create vite@latest my-quiz -- --template react
+```
+
+## Simplify the starter files
+
+Replace the starter component, then remove unused demo styles and images.
+
+
+
+`App.jsx`
+```jsx
+function App() {
+
+  return (
+    <div className="App">
+      <h1>Hello</h1>
+    </div>
+  )
+}
+
+export default App
+```
+
+A minimal `main.jsx` can mount the component directly. You can also keep the starter’s StrictMode wrapper for development checks.
+
+```jsx
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+    <App />
+)
+
+```

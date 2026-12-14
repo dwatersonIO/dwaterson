@@ -1,5 +1,210 @@
 ---
-import Library from "@dw/shared/Library.astro";
+import Layout from "@dw/shared/Layout.astro";
+import { topics, topicOf, notes } from "../notebook";
+const posts = await notes();
 ---
 
-<Library english={false} />
+<Layout
+  english={false}
+  title="Technical notebook"
+  description="Programming guides, references and code snippets organised by topic."
+>
+  <h1>
+    Technical notebook<span>.</span>
+  </h1>
+  <p>Programming notes, practical examples and quick references.</p>
+  <input
+    type="search"
+    aria-label="Search notes and code"
+    placeholder="Search notes, commands and code…"
+  />
+  <nav aria-label="Browse notebook">
+    {["All", "Guide", "Reference", "Snippet"].map((kind) => (
+      <button data-kind={kind}>
+        {kind === "All" ? "All notes" : kind + "s"}
+      </button>
+    ))}
+    <a class="snippets" href="/snippets/">
+      Code snippets ↗
+    </a>
+    <a href="/projects/">Projects ↗</a>
+  </nav>
+  <section id="browse">
+    <h2>Browse by topic</h2>
+    <div class="topics">
+      {Object.entries(topics).map(([key, [label, summary]], i) => (
+        <a href={"/?tag=" + key}>
+          <small>0{i + 1} /</small>
+          <div>
+            <strong>{label}</strong>
+            <div>{summary}</div>
+          </div>
+          <span>{posts.filter((p) => topicOf(p.id).key === key).length} ↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <div class="results">
+    <h2 id="heading" aria-live="polite">
+      All notes
+    </h2>
+    <a href="/" id="clear" hidden>
+      Clear filters
+    </a>
+  </div>
+  {posts.map(({ id, data, body }) => {
+    const { key, label } = topicOf(id);
+    return (
+      <a
+        class="row"
+        href={"/" + id + "/"}
+        data-kind={data.kind}
+        data-topic={label}
+        data-tags={[key, ...data.tags].join(" ")}
+        data-text={body?.toLowerCase()}
+      >
+        <div>
+          <strong>{data.title}</strong>
+          <div>{data.description}</div>
+        </div>
+        <small>
+          {label}
+          <br />
+          {data.kind}
+        </small>
+      </a>
+    );
+  })}
+  <a id="more" hidden href="/?kind=All">
+    View all notes →
+  </a>
+</Layout>
+<script>
+  const input = document.querySelector("input")!;
+  const rows = Array.from(document.querySelectorAll<HTMLElement>(".row"));
+  const buttons =
+    document.querySelectorAll<HTMLButtonElement>("button[data-kind]");
+  const heading = document.querySelector("#heading")!;
+  const browse = document.querySelector<HTMLElement>("#browse")!;
+  const clear = document.querySelector<HTMLElement>("#clear")!;
+  const more = document.querySelector<HTMLElement>("#more")!;
+  function update() {
+    const params = new URLSearchParams(location.search);
+    const original = params.get("tag")?.toLowerCase() || "";
+    const aliases: Record<string, string> = {
+      css: "html-css",
+      computers: "",
+      softwaree: "",
+      writing: "markdown",
+    };
+    const tag = Object.hasOwn(aliases, original) ? aliases[original] : original;
+    const kind = params.get("kind") || "All";
+    const query = input.value.trim().toLowerCase();
+    const preview = !query && !tag && !params.has("kind");
+    browse.hidden = !preview;
+    more.hidden = !preview;
+    clear.hidden = preview;
+    buttons.forEach((b) =>
+      b.setAttribute(
+        "aria-pressed",
+        String(!preview && b.dataset.kind === kind),
+      ),
+    );
+    let count = 0;
+    let topic = tag;
+    for (const row of rows) {
+      const tags = row.dataset.tags!.split(" ");
+      if (tags[0] === tag) topic = row.dataset.topic!;
+      const text = [row.textContent, row.dataset.text, row.dataset.tags]
+        .join(" ")
+        .toLowerCase();
+      const matches =
+        (!tag || tags.includes(tag)) &&
+        (kind === "All" || kind === row.dataset.kind) &&
+        query.split(/\s+/).every((term) => text.includes(term));
+      row.hidden = !matches || (preview && count >= 4);
+      if (!row.hidden) count++;
+    }
+    heading.textContent = preview
+      ? "Latest notes"
+      : (topic ? topic + " · " : "") +
+        (count ? count + " result" + (count === 1 ? "" : "s") : "No matches");
+  }
+  buttons.forEach(
+    (b) =>
+      (b.onclick = () => {
+        const url = new URL(location.href);
+        url.searchParams.set("kind", b.dataset.kind!);
+        history.pushState(null, "", url);
+        update();
+      }),
+  );
+  input.oninput = update;
+  window.addEventListener("pageshow", update);
+  window.addEventListener("popstate", update);
+  update();
+</script>
+<style>
+  h1 {
+    margin-bottom: 0;
+  }
+  p {
+    color: var(--muted);
+    margin: 0.65rem 0;
+  }
+  nav a,
+  .results a {
+    font-size: 0.95rem;
+  }
+  .snippets,
+  .results a {
+    margin-left: auto;
+  }
+  h2 {
+    font-size: clamp(1.7rem, 4vw, 2.1rem);
+    margin: 0;
+  }
+  section,
+  .results {
+    margin: 2.8rem 0 1rem;
+  }
+  .results {
+    display: flex;
+    align-items: center;
+  }
+  .topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    column-gap: 2rem;
+    margin-top: 1rem;
+  }
+  .topics a {
+    display: flex;
+    gap: 0.8rem;
+    border-top: 1px solid var(--rule);
+    padding: 1.15rem 0.25rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    text-decoration: none;
+  }
+  .topics strong {
+    display: block;
+    color: var(--accent);
+    font: 500 1.5rem/1.2 var(--serif);
+  }
+  .topics span {
+    margin-left: auto;
+    white-space: nowrap;
+    color: var(--accent);
+  }
+  .topics a:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  #more {
+    margin-top: 1rem;
+  }
+  #more:not([hidden]) {
+    display: inline-block;
+  }
+</style>

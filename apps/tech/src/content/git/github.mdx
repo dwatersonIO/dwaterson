@@ -1,0 +1,49 @@
+---
+title: "Git and GitHub"
+description: "Start a repository, connect a remote, push changes and publish with GitHub Pages."
+date: "2021-09-21"
+author: "David Waterson"
+kind: "Guide"
+tags: ["github"]
+---
+
+## Initial commit
+
+Git tracks local history. GitHub hosts a copy. Check your ignore rules and review staged files before committing.
+
+```bash
+git init -b main
+git add .
+git diff --cached --stat
+git commit -m "Initial commit"
+```
+
+## Connect a remote
+
+Check `git remote -v` first. For a new, empty repository, replace OWNER and REPO below. If origin already exists, use `git remote set-url origin URL` only if you intend to change it.
+
+```bash
+git remote add origin https://github.com/OWNER/REPO.git
+git push -u origin main
+```
+
+## Publish later changes
+
+```bash
+git add .
+git diff --cached
+git commit -m "Update notes"
+git push
+```
+
+## Clone a repository
+
+The final dot tells Git to use the current empty directory.
+
+```bash
+git clone https://github.com/OWNER/REPO.git .
+```
+
+## GitHub Pages
+
+For a static website, see [Christian Heilmann’s deployment walkthrough](https://www.youtube.com/watch?v=rEsYdXB2jLQ) and [GitHub Pages documentation](https://docs.github.com/en/pages).

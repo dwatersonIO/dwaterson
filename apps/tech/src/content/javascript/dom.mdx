@@ -1,0 +1,51 @@
+---
+title: "DOM manipulation and events"
+description: "Create elements, work with data attributes and handle clicks on a changing list."
+date: "2023-04-29"
+author: "David Waterson"
+kind: "Reference"
+tags: []
+---
+
+## DOM hierarchy
+
+Each element belongs to a tree. Keep a reference to the parent when you want to move a child or restore it later.
+
+![Document object model hierarchy](/assets/dom-diag.png)
+
+## Working with elements
+
+`append` accepts text and multiple nodes. `appendChild` takes one node. Use `textContent` to insert plain text. `innerText` reflects rendered text, while `innerHTML` parses markup.
+
+```js
+const list = document.createElement("ul")
+const item = document.createElement("li")
+item.textContent = "Practise English"
+list.append(item)
+document.body.append(list)
+item.remove()
+list.append(item)
+```
+
+## Attributes and data
+
+```js
+item.id = "task"
+console.log(item.getAttribute("id"))
+item.setAttribute("title", "Next task")
+item.removeAttribute("title")
+item.dataset.listId = "42" // data-list-id
+```
+
+## Event delegation
+
+Listen on the parent so new items work too. Use `closest` to handle clicks on a nested label or icon.
+
+```js
+list.addEventListener("click", event => {
+  const selected = event.target.closest("li[data-list-id]")
+  if (selected && list.contains(selected)) {
+    console.log(selected.dataset.listId)
+  }
+})
+```

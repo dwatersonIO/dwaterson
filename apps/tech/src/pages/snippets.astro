@@ -1,0 +1,72 @@
+---
+import Layout from "@dw/shared/Layout.astro";
+import { render } from "astro:content";
+import { notes, topicOf } from "../notebook";
+const snippets = await Promise.all(
+  (await notes())
+    .filter((p) => p.data.kind === "Snippet")
+    .map(async (p) => ({ ...p, ...(await render(p)) })),
+);
+---
+
+<Layout
+  english={false}
+  title="Code snippets"
+  description="Short examples to copy and adapt."
+>
+  <a href="/">← Technical notebook</a>
+  <h1>
+    Code snippets<span>.</span>
+  </h1>
+  <nav aria-label="Filter snippets">
+    <button data-topic="" aria-pressed="true">
+      All
+    </button>
+    {Array.from(new Set(snippets.map((s) => topicOf(s.id).label))).map(
+      (label) => (
+        <button data-topic={label} aria-pressed="false">
+          {label}
+        </button>
+      ),
+    )}
+  </nav>
+  {snippets.map(({ Content, data, id }) => (
+    <article data-topic={topicOf(id).label}>
+      <small>{topicOf(id).label}</small>
+      <h2>
+        <a href={"/" + id + "/"}>{data.title}</a>
+      </h2>
+      <Content />
+    </article>
+  ))}
+</Layout>
+<script>
+  import "../copy";
+  const filters =
+    document.querySelectorAll<HTMLButtonElement>("button[data-topic]");
+  filters.forEach(
+    (b) =>
+      (b.onclick = () => {
+        filters.forEach((btn) =>
+          btn.setAttribute("aria-pressed", String(btn === b)),
+        );
+        document
+          .querySelectorAll("article")
+          .forEach(
+            (row) =>
+              (row.hidden =
+                !!b.dataset.topic && row.dataset.topic !== b.dataset.topic),
+          );
+      }),
+  );
+</script>
+<style>
+  article {
+    margin: 2rem 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  h2 {
+    margin: 0.5rem 0;
+  }
+</style>

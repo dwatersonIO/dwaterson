@@ -1,16 +1,105 @@
 ---
-import { getCollection, render } from "astro:content";
-import Article from "@dw/shared/Article.astro";
+import { render } from "astro:content";
+import Layout from "@dw/shared/Layout.astro";
+import { notes, topicOf } from "../notebook";
+import legacy from "../legacy.json";
 export async function getStaticPaths() {
-  return (await getCollection("articles")).map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+  return [
+    ...(await notes()).map((post) => ({
+      params: { slug: post.id },
+      props: { post },
+    })),
+    ...Object.entries(legacy).map(([slug, target]) => ({
+      params: { slug },
+      props: { target },
+    })),
+  ];
 }
-const { post } = Astro.props;
+const { post, target } = Astro.props;
+if (target) return Astro.redirect(target, 301);
 const { Content, headings } = await render(post);
+const { key, label } = topicOf(post.id);
+const { title, description, kind } = post.data;
+const sections = headings.filter((h) => h.depth === 2);
 ---
 
-<Article english={false} {post} {headings}>
-  <Content />
-</Article>
+<Layout english={false} {title} {description}>
+  <a href={"/?tag=" + key}>← {label}</a> · {kind}
+  <h1>{title}</h1>
+  <p>{description}</p>
+  <div class:list={{ reading: sections.length > 1 }}>
+    {sections.length > 1 && (
+      <aside>
+        <details open>
+          <summary>On this page</summary>
+          {sections.map((h) => (
+            <a href={"#" + h.slug}>{h.text}</a>
+          ))}
+        </details>
+      </aside>
+    )}
+    <article>
+      <Content />
+    </article>
+  </div>
+</Layout>
+<script>
+  const details = document.querySelector<HTMLDetailsElement>("aside details");
+  if (details) details.open = matchMedia("(min-width: 860px)").matches;
+  import "../copy";
+</script>
+<style>
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    margin-bottom: 0.5rem;
+  }
+  p {
+    color: var(--muted);
+    max-width: 64ch;
+    margin: 0 0 2rem;
+  }
+  aside a {
+    display: block;
+    font-size: 0.95rem;
+    margin: 0.5rem 0;
+    text-decoration: none;
+  }
+  aside a:hover {
+    text-decoration: underline;
+  }
+  article {
+    min-width: 0;
+    margin: 0;
+  }
+  article :global(h2) {
+    scroll-margin-top: 2rem;
+    margin-top: 2rem;
+  }
+  article :global(h2:first-child) {
+    margin-top: 0;
+  }
+  article :global(pre) {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  @media (min-width: 860px) {
+    .reading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 12rem;
+      gap: 3rem;
+    }
+    aside {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: start;
+      position: sticky;
+      top: 2rem;
+      max-height: 85vh;
+      overflow: auto;
+    }
+    article {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+</style>

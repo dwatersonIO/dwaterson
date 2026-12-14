@@ -1,0 +1,214 @@
+---
+title: "Building a Django CRUD application"
+description: "Connect a model, views and templates to create, read, update and delete notes."
+date: "2022-12-22"
+author: "David Waterson"
+kind: "Guide"
+tags: []
+---
+
+This notes app uses function-based views so you can follow each request from the URL to the database and back to the template. 
+
+For this project I have used Bootstrap 5 with a link to the CDN in the base template. Credit to Denis Ivanov for [this well explained tutorial](https://www.youtube.com/watch?v=4RWFvXDUmjo) that helped me understand the concepts.
+
+## Create a Basic Django Model
+
+First step is to create a basic model. When you are starting out keep to just one field for the model. Then once you get things working you can add fields as you go. After you have finished with the `models.py` field you need to run the following commands `python manage.py makemigrations` and then `python manage.py migrate`
+
+```python
+from django.db import models
+from django.utils import timezone
+
+class Note(models.Model):
+    text=models.CharField(max_length=255)
+    type = models.CharField(max_length=128, default="Generic", choices=(
+    ('Generic', "Generic"),
+    ('Coding', "Coding"),
+    ('Bible', "Bible"),
+    ('Exercise', "Exercise"),
+    ))
+    date_created = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.text
+```
+
+## Build the form
+
+You see that we can base the form on the model since most forms will be subsets of a model. Note we do not include the `date_created` field since that will be autocreated when the record is saved.
+
+```python
+from django import forms
+from django.forms import ModelForm
+from notes.models import Note
+
+class NoteForm(ModelForm):
+    class Meta:
+        model = Note
+        fields = ['text','type']
+```
+
+## The urls.py file determines what happens
+
+Here we are using a url file for the app rather that using the one in the main site. To do that we have edited the `urls.py` file in `mysite` as follows:
+```py
+from django.contrib import admin
+from django.urls import path, include
+from notes import views
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('notes.urls'))
+]
+```
+You can see only three url patterns are needed for all operations. The first one `index` will be a list of all the records. Then `update_note` will take care of updating and details aleady saved. Finally the `delete_note` will obvious do as it says also.
+
+```python
+from django.urls import path
+from . import views
+
+urlpatterns = [
+	path('', views.index, name="index"),
+	path('update_note/<str:pk>/', views.update_note, name="update_note"),
+	path('delete/<str:pk>/', views.delete_note, name="delete_note"),
+]
+```
+
+## Render the templates
+
+We only need three templates for this project as follows:
+
+ ## index.html
+ ## update.note.html
+ ## delete_note.html
+
+Lets look at the `index.html` first. Note below that form fields can be specified with dot notation as in `{{ form.text }}`. Most basic apps just use `form` but being able to separate the form fields this way can help you layout your form tidily with the css framework of your choice.
+```html
+{% extends "notes/base.html" %}
+
+{% block content %}
+
+<div class="container">
+    <h1>Notes App <small class="text-muted">Listing View</small></h1>
+</div>
+
+
+<div class="container">
+    <table class="table">
+        <thead>
+
+            <tr>
+                <th>Text</th>
+                <th>Type</th>
+                <th>Date Created</th>
+                <th></th>
+                <th></th>
+            </tr>
+
+            <form method="POST" action="/">
+                {% csrf_token %}
+                <tr>
+                    <th>{{ form.text }}</th>
+                    <th>{{ form.type }}</th>
+                    <th></th>
+                    <th><input class="btn btn-sm btn-success" value="Add" type="submit" name="Create Note"></th>
+                    <th></th>
+                </tr>
+            </form>
+        </thead>
+        <tbody>
+            {% for note in notes %}
+            <tr>
+                <td>{{ note.text }}</td>
+                <td>{{ note.type }}</td>
+                <td>{{ note.date_created }}</td>
+                <td>
+
+                    <a class="btn btn-sm btn-primary" href="{% url 'update_note' note.id %}">Update</a>
+
+                </td>
+                <td>
+                    <a class="btn btn-sm btn-danger" href="{% url 'delete_note' note.id %}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+    </table>
+
+</div>
+```
+
+## The update_note.html template
+
+There are some things to note here. Notice the `action` field in the form is blank. This is because Django is going to take care of the saving of the form.
+
+```html
+{% extends "notes/base.html" %}
+{% block content %}
+<div class="container">
+    <h1>Notes App <small class="text-muted">Update View</small></h1>
+</div>
+<div class="container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Text</th>
+                <th>Type</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <form method="POST" action="">
+                    {% csrf_token %}
+                    <td>{{ form.text}}</td>
+                    <td>{{ form.type}}</td>
+                    <td>
+                        <input class="btn btn-sm btn-success" type="submit" value="Save Changes" name="Update Note">
+                    </td>
+                    <td></td>
+                </form>
+            </tr>
+        </tbody>
+    </table>
+    {% endblock content %}
+```
+
+## The delete_note.html template
+
+```html
+{% extends "notes/base.html" %}
+{% block content %}
+<div class="container">
+    <h1>Notes App <small class="text-muted">Confirm Deletion</small></h1>
+</div>
+<div class="container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Text</th>
+                <th>Type</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <form method="POST" action="">
+                    {% csrf_token %}
+                    <td>{{ note.text}}</td>
+                    <td>{{ note.type}}</td>
+                    <td>
+                        <a class="btn btn-sm btn-secondary" href="{% url 'index' %}">Cancel</a>
+                    </td>
+                    <td>
+                        <input class="btn btn-sm btn-danger" type="submit" value="Confirm Deletion" name="Confirm">
+                    </td>
+                </form>
+            </tr>
+        </tbody>
+    </table>
+    {% endblock content %}
+```

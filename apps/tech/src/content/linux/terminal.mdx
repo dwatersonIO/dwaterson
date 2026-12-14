@@ -1,0 +1,30 @@
+---
+title: "Linux terminal essentials"
+description: "List hidden files, paste into a terminal and update PATH in Linux Mint."
+date: "2022-12-31"
+author: "David Waterson"
+kind: "Reference"
+tags: []
+---
+
+## Files and directories
+
+Use `ls -a` to include hidden files or `ls -la` for permissions and dates. In the Mint file manager, Ctrl + H toggles hidden files. In many Linux terminals, Ctrl + Shift + V pastes from the clipboard.
+
+## PATH in Linux Mint
+
+If Node.js lives in a folder under your home directory, add its bin directory to the end of your Bash configuration file (`.bashrc`). Adjust the folder name to match your installation.
+
+```bash
+export PATH="$HOME/NodeJS/bin:$PATH"
+```
+
+Open a fresh terminal and check which binaries are selected.
+
+```bash
+command -v node
+command -v npm
+echo "$PATH"
+```
+
+If VS Code shows a different result, check the selected terminal profile and restart the integrated shell. Automated tasks may use a separate automation profile.

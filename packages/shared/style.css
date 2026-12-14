@@ -1,27 +1,34 @@
+@import "./typography.css";
+@import "./palette.css";
+
 :root {
-  color-scheme: light;
-  --accent: light-dark(#08685d, #84e5cc);
-  --muted: light-dark(#596765, #b2bdbb);
-  --rule: light-dark(#ced6d3, #394a48);
+  --accent: light-dark(var(--tech-ink), var(--tech-bright));
+  --card: var(--tech-paper);
+  --card-ink: var(--tech-ink);
+  --muted: light-dark(var(--secondary), var(--secondary-dark));
+  --rule: light-dark(var(--line-light), var(--line-dark));
 }
 :root.english {
-  --accent: light-dark(#994423, #ffa682);
+  --accent: light-dark(var(--english-ink), var(--english-paper));
+  --card: var(--english-paper);
+  --card-ink: var(--english-ink);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-  }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
+::selection {
+  background: var(--card);
+  color: var(--card-ink);
 }
 body {
-  background: light-dark(#fafaf7, #14211f);
-  color: light-dark(#162c29, #fafaf7);
+  background: light-dark(var(--paper), var(--night));
+  color: light-dark(var(--ink), var(--paper));
   max-width: 56rem;
   margin: auto;
   padding: 0 6vw 6rem;
-  font: 1.1rem/1.65 system-ui;
+  font-size: clamp(1.05rem, 1rem + 0.2vw, 1.18rem);
+  line-height: 1.7;
   overflow-wrap: anywhere;
 }
 header,
@@ -35,14 +42,9 @@ header {
   padding: 1.25rem 0;
   border-bottom: 1px solid var(--rule);
   margin-bottom: 4rem;
-  font-weight: 650;
-}
-header button {
-  margin-left: auto;
-  font-size: 1.3rem;
 }
 a,
-span {
+h1 span {
   color: var(--accent);
   text-underline-offset: 0.2em;
 }
@@ -56,7 +58,7 @@ a:hover {
 h1 {
   font-size: clamp(2.4rem, 6vw, 4.4rem);
   line-height: 1.08;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.03em;
   margin: 0.55em 0;
 }
 input,
@@ -79,13 +81,19 @@ nav {
 }
 button,
 summary {
+  font-weight: 500;
   cursor: pointer;
   font-size: 0.95rem;
 }
-button:hover,
+button:hover {
+  background: var(--card);
+  color: var(--card-ink);
+  border-color: var(--card-ink);
+}
 [aria-pressed="true"] {
   background: var(--accent);
-  color: light-dark(white, #14211f);
+  color: light-dark(var(--paper), var(--night));
+  border-color: var(--accent);
 }
 .row {
   border-top: 1px solid var(--rule);
@@ -98,12 +106,13 @@ button:hover,
   display: none;
 }
 .row strong {
-  font-size: 1.25rem;
+  font: 500 clamp(1.45rem, 2.5vw, 1.75rem)/1.2 var(--serif);
+  letter-spacing: -0.02em;
   color: var(--accent);
 }
 small {
   color: var(--muted);
-  font: 0.85rem/1.6 monospace;
+  font: 0.82rem/1.6 var(--mono);
 }
 .row small {
   text-align: right;
@@ -149,4 +158,10 @@ img {
   header {
     margin-bottom: 2rem;
   }
+}
+footer {
+  margin-top: 4rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  font-size: 1rem;
 }

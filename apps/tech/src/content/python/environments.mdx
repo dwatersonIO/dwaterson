@@ -1,0 +1,54 @@
+---
+title: "Python environments and packages"
+description: "Create a virtual environment and reproduce it with pip."
+date: "2023-01-24"
+author: "David Waterson"
+kind: "Guide"
+tags: ["pip", "venv"]
+---
+
+## Create an environment
+
+Run this in the project directory. On Windows, use `py` if your Python launcher requires it.
+
+```bash
+python -m venv .venv
+```
+
+## Activate it
+
+On Linux or macOS with Bash or Zsh:
+
+```bash
+source .venv/bin/activate
+```
+
+In Windows Command Prompt:
+
+```sh
+.venv\Scripts\activate.bat
+```
+
+## Manage packages
+
+Using `python -m pip` selects the installer for the active interpreter.
+
+```bash
+python -m pip install pandas
+python -m pip list
+```
+
+## Save and restore dependencies
+
+The first command replaces `requirements.txt` with the environment’s installed packages. Run the second in a fresh environment to restore them.
+
+```bash
+python -m pip freeze > requirements.txt
+python -m pip install -r requirements.txt
+```
+
+## Leave the environment
+
+Run `deactivate`. The folder remains available for the next session.
+
+[Python virtual environment documentation](https://docs.python.org/3/library/venv.html)

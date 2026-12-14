@@ -1,4 +1,6 @@
 ---
+import ThemeHead from "@dw/shared/ThemeHead.astro";
+import ThemeToggle from "@dw/shared/ThemeToggle.astro";
 import { home } from "./urls";
 import "./style.css";
 interface Props {
@@ -15,35 +17,20 @@ const { title, description, english } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · dwaterson</title>
     <meta name="description" content={description} />
-    <script is:inline>
-      try {
-        document.documentElement.dataset.theme =
-          localStorage.getItem("astro.theme") || "";
-      } catch {}
-    </script>
+    <ThemeHead />
   </head>
   <body>
     <header>
       <a href={home}>dwaterson</a>
       <span>/</span>
       <a href="/">{english ? "English" : "Tech"}</a>
-      <button id="theme" aria-label="Toggle light and dark mode">
-        ◐
-      </button>
+      <ThemeToggle />
     </header>
     <main>
       <slot />
     </main>
-    <script>
-      document.querySelector("#theme")?.addEventListener("click", () => {
-        const root = document.documentElement;
-        const mode =
-          getComputedStyle(root).colorScheme === "dark" ? "light" : "dark";
-        root.dataset.theme = mode;
-        try {
-          localStorage.setItem("astro.theme", mode);
-        } catch {}
-      });
-    </script>
+    <footer>
+      <a href={new URL("/contact/", home)}>Contact ↗</a>
+    </footer>
   </body>
 </html>

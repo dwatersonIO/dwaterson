@@ -1,1 +1,11 @@
-{"name":"@dw/shared","version":"1.0.0","private":true,"type":"module"}
+{
+  "name": "@dw/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1"
+  }
+}

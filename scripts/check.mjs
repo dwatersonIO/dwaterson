@@ -32,3 +32,21 @@ for (const app of ["main", "english", "tech"]) {
   }
   console.log(app, pages.length, "pages checked");
 }
+
+const routes = JSON.parse(readFileSync("apps/tech/src/legacy.json", "utf8"));
+const dist = "apps/tech/dist/";
+const rules = readFileSync(dist + "_redirects", "utf8")
+  .trim()
+  .split("\n");
+assert.equal(Object.keys(routes).length, 36);
+for (const [old, target] of Object.entries(routes)) {
+  const [path, fragment] = target.split("#");
+  const html = readFileSync(dist + path.slice(1) + "index.html", "utf8");
+  if (fragment) assert.ok(html.includes('id="' + fragment + '"'), target);
+  assert.ok(
+    readFileSync(dist + old + "/index.html", "utf8").includes("url=" + target),
+    old,
+  );
+  assert.ok(rules.includes("/" + old + " " + target + " 301"), old);
+}
+console.log("Verified all legacy Tech destinations and section anchors");

@@ -1,0 +1,18 @@
+---
+title: "Check the Node version on Netlify"
+description: "Compare the build log with the local runtime before troubleshooting a failed deployment."
+date: "2024-03-07"
+author: "David Waterson"
+kind: "Snippet"
+tags: ["netlify"]
+---
+
+Run this locally and compare the result with the Node version in the Netlify build log.
+
+```bash
+node --version
+```
+
+Choose a supported version compatible with the project. Set it in a `.nvmrc` in the build base directory and commit the file so future builds use the same version.
+
+[Netlify dependency management](https://docs.netlify.com/build/configure-builds/manage-dependencies/)

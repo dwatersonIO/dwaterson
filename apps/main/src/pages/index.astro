@@ -1,79 +1,307 @@
 ---
+import ThemeHead from "@dw/shared/ThemeHead.astro";
+import ThemeToggle from "@dw/shared/ThemeToggle.astro";
+import "@dw/shared/palette.css";
+import "@dw/shared/typography.css";
 import { english, tech } from "@dw/shared/urls";
 ---
 
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>dwaterson · English & Tech</title>
+    <title>David Waterson · Technology and English</title>
     <meta
       name="description"
-      content="Free English lessons and technical notes."
+      content="Explore David Waterson’s technology notes and free English learning resources."
     />
+    <ThemeHead />
   </head>
   <body>
+    <header>
+      <strong>David Waterson</strong>
+      <div>
+        <a href="/contact/">Contact ↗</a>
+        <ThemeToggle />
+      </div>
+    </header>
     <main>
       <h1>
-        dwaterson<span>.</span>
+        Learning that <em>lasts.</em>
       </h1>
-      <nav>
-        <a href={english}>
-          English <span>↗</span>
-        </a>
+      <p>Practical resources for language learning and technology.</p>
+      <nav aria-label="Explore">
         <a href={tech}>
-          Tech <span>↗</span>
+          <svg viewBox="0 0 540 290" aria-hidden="true">
+            <g
+              transform="translate(270 145) skewY(-9)"
+              fill="var(--tech-paper)"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            >
+              {Array.from({ length: 13 }, (_, i) => (
+                <rect
+                  x={-104 - i * 3.5}
+                  y={-49 - i * 3}
+                  width="250"
+                  height="134"
+                  rx="10"
+                />
+              ))}
+              <path d="M-146 -60H104" />
+              {[-132, -122, -112].map((x) => (
+                <circle cx={x} cy="-72" r="2" fill="currentColor" />
+              ))}
+              <g
+                transform="translate(-21 -6)"
+                fill="none"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              >
+                <path d="M-26 -21L-56 0L-26 21M26 -21L56 0L26 21M10 -32L-10 32" />
+                <path
+                  d="M-18 -21L-48 0L-18 21M18 -21L48 0L18 21M17 -32L-3 32"
+                  stroke-width="1.2"
+                />
+              </g>
+            </g>
+          </svg>
+          <div>
+            <span>01 /</span>
+            <h2>Technology</h2>
+            <b>
+              Explore <i>→</i>
+            </b>
+          </div>
+        </a>
+        <a href={english}>
+          <svg viewBox="0 0 540 290" aria-hidden="true">
+            <g
+              fill="var(--english-paper)"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            >
+              <g transform="translate(216 102)">
+                {Array.from({ length: 9 }, (_, i) => (
+                  <path
+                    transform={`translate(${(8 - i) * -2.8} ${(8 - i) * 2.6})`}
+                    d="M-55 49L-76 80L-28 59C42 69 102 39 102 0C102 -35 57 -62 0 -62S-102 -35 -102 0Q-102 31 -55 49Z"
+                  />
+                ))}
+                <text
+                  y="17"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  stroke="none"
+                  style="font: italic 500 49px var(--serif)"
+                >
+                  Hello!
+                </text>
+              </g>
+              <g transform="translate(345 166)">
+                {Array.from({ length: 9 }, (_, i) => (
+                  <path
+                    transform={`translate(${(8 - i) * 2.6} ${(8 - i) * 2.5})`}
+                    d="M44 41L61 67L20 50C-34 58 -83 33 -83 0C-83 -29 -46 -52 0 -52S83 -29 83 0Q83 25 44 41Z"
+                  />
+                ))}
+                <text
+                  y="15"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  stroke="none"
+                  style="font: italic 500 46px var(--serif)"
+                >
+                  Ciao!
+                </text>
+              </g>
+            </g>
+          </svg>
+          <div>
+            <span>02 /</span>
+            <h2>English</h2>
+            <b>
+              Explore <i>→</i>
+            </b>
+          </div>
         </a>
       </nav>
     </main>
+    <footer>
+      © {new Date().getFullYear()} David Waterson · All rights reserved
+    </footer>
   </body>
 </html>
 <style>
   body {
-    margin: 0;
-    display: grid;
-    place-items: center;
+    width: min(88%, 1120px);
+    margin: auto;
     min-height: 100svh;
-    background: #faf9f5;
-    color: #182f2c;
-    font-family: system-ui;
+    display: flex;
+    flex-direction: column;
+
+    line-height: 1.5;
   }
-  h1 {
-    font-size: clamp(3rem, 13vw, 7.5rem);
-    letter-spacing: -0.085em;
-    line-height: 1;
-    margin: 0 0 0.4em;
-    font-weight: 650;
+  header,
+  div {
+    display: flex;
+    align-items: center;
   }
+  header a {
+    padding: 0.6rem 0;
+  }
+  header a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  header {
+    padding: 1.75rem 0;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line-light);
+  }
+  strong {
+    font-size: 1.2rem;
+    letter-spacing: -0.03em;
+  }
+  small,
   span {
-    color: #087565;
+    font: 0.75rem var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  main {
+    padding: clamp(3rem, 7vh, 6rem) 0;
+    margin: auto 0;
+  }
+  h1,
+  h2 {
+    margin: 0;
+    font: normal clamp(2.9rem, 6.65vw, 5.3rem)/1.04 var(--serif);
+    letter-spacing: -0.035em;
+  }
+
+  p {
+    margin: 1rem 0 2.75rem;
+
+    font-size: 1.15rem;
   }
   nav {
-    display: flex;
-    justify-content: space-between;
-    border-top: 1px solid #879990;
-    padding-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
   }
   a {
-    font-size: clamp(1.25rem, 4vw, 1.65rem);
-    text-decoration: none;
     color: inherit;
-    padding: 0.45rem 0;
+    text-decoration: none;
   }
-  a span {
+  svg {
+    display: block;
+    width: 100%;
+    background: var(--tech-paper);
+    color: var(--tech-ink);
+  }
+  a + a svg {
+    background: var(--english-paper);
+    color: var(--english-ink);
+  }
+  div {
+    gap: 1rem;
+    padding: 1.25rem 0;
+  }
+  h2 {
+    font-weight: 500;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+  }
+  span,
+  footer,
+  small {
+    color: var(--secondary);
+  }
+  b {
+    margin-left: auto;
+    font-size: 0.95rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  i {
     display: inline-block;
-    transition: transform 0.2s;
+    font: 1.35rem var(--sans);
+    vertical-align: -0.05em;
   }
-  a:hover span {
-    transform: translate(3px, -3px);
+  a:is(:hover, :focus-visible) b {
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
   }
-  @media (prefers-color-scheme: dark) {
-    body {
-      background: #152321;
-      color: #f8f6ef;
+  a:focus-visible {
+    outline: 2px solid #384c99;
+    outline-offset: 6px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    svg > g,
+    i {
+      transition: translate 0.3s;
     }
-    span {
-      color: #74dac4;
+    a:hover svg > g {
+      translate: 0 -5px;
     }
+    a:hover i {
+      translate: 5px;
+    }
+  }
+  footer {
+    border-top: 1px solid var(--line-light);
+    padding: 1.5rem 0;
+    font-size: 0.85rem;
+  }
+  @media (max-width: 740px) {
+    nav {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    div {
+      gap: 0.65rem;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 10vw, 4rem);
+    }
+    small {
+      font-size: 0.62rem;
+    }
+    strong {
+      font-size: 1rem;
+    }
+    p {
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+  }
+
+  header div {
+    gap: clamp(0.5rem, 2vw, 1.25rem);
+  }
+  body {
+    background: light-dark(var(--paper), var(--night));
+    color: light-dark(var(--ink), var(--paper));
+  }
+  em {
+    color: light-dark(#384c99, var(--tech-bright));
+  }
+  footer,
+  small,
+  span {
+    color: light-dark(var(--secondary), var(--secondary-dark));
+  }
+  p {
+    color: light-dark(#5a5a55, var(--secondary-dark));
+  }
+  header,
+  footer {
+    border-color: light-dark(var(--line-light), var(--line-dark));
+  }
+  a:focus-visible {
+    outline-color: light-dark(#384c99, var(--tech-bright));
   }
 </style>

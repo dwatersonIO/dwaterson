@@ -1,0 +1,78 @@
+<button id="theme" aria-label="Toggle light and dark mode">
+  <svg
+    width="23"
+    height="23"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
+    <g class="sun">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+    </g>
+  </svg>
+</button>
+<script>
+  const button = document.querySelector<HTMLButtonElement>("#theme")!;
+  const root = document.documentElement;
+  function updateLabel() {
+    const dark = getComputedStyle(root).colorScheme === "dark";
+    button.title = dark ? "Switch to light mode" : "Switch to dark mode";
+    button.setAttribute("aria-label", button.title);
+  }
+  updateLabel();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener(
+    "change",
+    updateLabel,
+  );
+  window.addEventListener("pageshow", updateLabel);
+  window.addEventListener("focus", updateLabel);
+  button.addEventListener("click", () => {
+    const mode =
+      getComputedStyle(root).colorScheme === "dark" ? "light" : "dark";
+    root.dataset.theme = mode;
+    updateLabel();
+    // Cookies span local ports. Only share across subdomains on our own domain.
+    const domain = /(^|\.)dwaterson\.org$/.test(location.hostname)
+      ? "; Domain=dwaterson.org"
+      : "";
+    const secure = location.protocol === "https:" ? "; Secure" : "";
+    try {
+      document.cookie = `dw_theme=${mode}; Path=/; Max-Age=31536000; SameSite=Lax${domain}${secure}`;
+    } catch {}
+    try {
+      localStorage.setItem("astro.theme", mode);
+    } catch {}
+  });
+</script>
+<style>
+  #theme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin-left: auto;
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: 2rem;
+    color: var(--accent, light-dark(var(--tech-ink), var(--tech-bright)));
+    background: transparent;
+    cursor: pointer;
+    border: 1px solid light-dark(var(--line-light), var(--line-dark));
+  }
+  #theme:hover {
+    background: var(--card, var(--tech-paper));
+    color: var(--card-ink, var(--tech-ink));
+  }
+  #theme .sun {
+    display: var(--sun, none);
+  }
+  #theme .moon {
+    display: var(--moon, inline);
+  }
+</style>

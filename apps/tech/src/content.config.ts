@@ -10,9 +10,7 @@ export const collections = {
       description: z.string().default(""),
       author: z.string().optional(),
       tags: z.array(z.string()).default([]),
-      category: z.string().nullish(),
-      level: z.string().optional(),
-      image: z.string().nullish(),
+      kind: z.enum(["Guide", "Reference", "Snippet"]),
     }),
   }),
 };
